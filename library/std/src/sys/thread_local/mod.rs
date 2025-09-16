@@ -173,6 +173,15 @@ pub(crate) mod key {
             pub(crate) use xous::destroy_tls;
             pub(super) use xous::{Key, get, set};
             use xous::{create, destroy};
+        } else if #[cfg(target_os = "d3os")] {
+            mod racy;
+            #[cfg(test)]
+            mod tests;
+            mod d3os;
+            pub(super) use racy::LazyKey;
+            //pub(crate) use d3os::destroy_tls;
+            pub(super) use d3os::{Key, set};
+            use d3os::{create, destroy};
         }
     }
 }
